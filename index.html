@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EnkazGöz · Proje Raporu</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIiB3aWR0aD0iMTAyNCIgaGVpZ2h0PSIxMDI0Ij48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgcng9IjI2IiBmaWxsPSIjMTMxQjJCIi8+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTMsNCkgc2NhbGUoMS4wNSkiPjxkZWZzPjxjbGlwUGF0aCBpZD0iY2kiPjxwYXRoIGQ9Ik0xMCA2MCBDMzIgMjcgODggMjcgMTEwIDYwIEM4OCA5MyAzMiA5MyAxMCA2MCBaIi8+PC9jbGlwUGF0aD4KPHJhZGlhbEdyYWRpZW50IGlkPSJnaSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZmZmIi8+PHN0b3Agb2Zmc2V0PSIuNDUiIHN0b3AtY29sb3I9IiNDRkVBRTAiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM1QjkxQTMiLz48L3JhZGlhbEdyYWRpZW50PjwvZGVmcz4KPGcgY2xpcC1wYXRoPSJ1cmwoI2NpKSI+PHBhdGggZmlsbD0iIzVCOTFBMyIgZD0iTTAgMTAwIFY2OSBIMTcgVjU4IEgyOSBWNjkgTDM2IDY5IEw0MiA2MyBMNDkgNzEgTDU1IDY2IEw2MSA3MyBMNjggNjUgTDc1IDcxIEw4MSA2NCBWNTUgSDkzIFY2NSBIMTAwIFY2MSBIMTIwIFYxMDAgWiIvPjwvZz4KPHBhdGggZD0iTTEwIDYwIEMzMiAyNyA4OCAyNyAxMTAgNjAgQzg4IDkzIDMyIDkzIDEwIDYwIFoiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0NGRUFFMCIgc3Ryb2tlLXdpZHRoPSI2IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CjxjaXJjbGUgY3g9IjYwIiBjeT0iNDkiIHI9IjE0IiBmaWxsPSIjNUI5MUEzIi8+PGNpcmNsZSBjeD0iNjAiIGN5PSI0OSIgcj0iNy41IiBmaWxsPSJ1cmwoI2dpKSIvPgo8ZyBmaWxsPSJub25lIiBzdHJva2U9IiNDRkVBRTAiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj48cGF0aCBkPSJNMzkgMzYgVjI4IEg0NyBNNzMgMjggSDgxIFYzNiBNODEgNjIgVjcwIEg3MyBNNDcgNzAgSDM5IFY2MiIvPjwvZz48L2c+PC9zdmc+">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: bir araştırma kurumunun saha raporu; sakin, kesin, verili. Slayt değil, okunan bir yayın.
+IDEA: kurtarma koordinasyon merkezinin brifing dosyası + dronun termal ekranı.
+PICTURE: termal piksel haritaları, zamansal filtre animasyonu, veri akışı, hasar ve nüfus infografikleri, Higgsfield görselleri.
+COLOUR and TYPE: #131B2B gece, #2F4A63 çelik, #5B91A3 deniz, #CFEAE0 nane; Barlow Condensed başlık + Inter metin.
+LAYOUT: asimetrik editoryal kolonlar, tam genişlik koyu bantlar, metin yanında grafik, kenar notları.
+*/
+:root{color-scheme:light dark;
+--navy:#131B2B;--steel:#2F4A63;--sea:#5B91A3;--mint:#CFEAE0;
+--bg:light-dark(#f4f9f7,#131B2B);--ink:light-dark(#131B2B,#edf6f2);--soft:light-dark(#2F4A63,#a9c4cc);
+--panel:light-dark(#ffffff,#18233a);--line:light-dark(#d3e6df,#2a3e55);--acc:light-dark(#2F4A63,#CFEAE0);--tint:light-dark(#e3f1ec,#172238)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 Inter,system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:var(--acc)}
+h1,h2,h3,h4{font-family:"Barlow Condensed",Inter,sans-serif;font-weight:700;line-height:1.05;text-wrap:balance;margin:0 0 .45em}
+h2{font-size:clamp(34px,4.6vw,52px)}h3{font-size:26px}h4{font-size:20px;font-weight:600}
+p{margin:0 0 1em;max-width:68ch}
+.band{padding:clamp(48px,7vw,110px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.kick{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;color:var(--soft);margin-bottom:14px}
+.kick::before{content:"";width:28px;height:2px;background:var(--sea)}
+.lead{font-size:clamp(18px,1.7vw,21px);line-height:1.55;max-width:60ch}
+.dark{background:var(--navy);color:#e8f2ef}.dark .kick{color:var(--mint)}.dark p{color:#c3d6dc}.dark h2,.dark h3,.dark h4{color:#fff}
+.tint{background:var(--tint)}
+.cols{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,80px);align-items:start}
+.cols.even{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.cols.rev{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+.sticky{position:sticky;top:96px}
+.note{font-size:13px;color:var(--soft);margin-top:10px}
+.dark .note{color:#9db6bf}
+/* nav */
+nav{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--navy) 94%,transparent);backdrop-filter:blur(10px);color:#fff;border-bottom:1px solid #ffffff12}
+nav .wrap{display:flex;align-items:center;gap:16px;padding:8px max(5vw,16px);flex-wrap:wrap}
+.logo{font:700 24px "Barlow Condensed",sans-serif;color:#fff;text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo svg.lg{height:42px;width:auto;display:block}
+.links{display:flex;gap:2px;overflow-x:auto;margin-left:auto;scrollbar-width:none}
+.links a{flex:none;color:#c9d9df;text-decoration:none;font-size:14px;padding:12px 10px;border-radius:6px}
+.links a:hover,.links a:focus-visible{background:#ffffff14;color:#fff;outline:none}
+.links a.on{color:var(--mint);box-shadow:inset 0 -2px var(--sea)}
+/* hero */
+.hero{position:relative;min-height:min(92vh,820px);display:grid;align-items:end;background:var(--navy);color:#fff;overflow:hidden}
+.hero>img,.hero .fallback{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero .fallback{background:radial-gradient(60% 50% at 70% 30%,#2F4A63,#131B2B)}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(19,27,43,.92) 0%,rgba(19,27,43,.55) 48%,rgba(19,27,43,.1) 100%),linear-gradient(0deg,rgba(19,27,43,.95),transparent 45%)}
+.hud{position:absolute;inset:clamp(16px,3vw,40px);pointer-events:none}
+.hud i{position:absolute;width:38px;height:38px;border:2px solid var(--mint);opacity:.75}
+.hud i:nth-child(1){top:0;left:0;border-right:0;border-bottom:0}.hud i:nth-child(2){top:0;right:0;border-left:0;border-bottom:0}
+.hud i:nth-child(3){bottom:0;left:0;border-right:0;border-top:0}.hud i:nth-child(4){bottom:0;right:0;border-left:0;border-top:0}
+.scanline{position:absolute;left:0;right:0;top:0;height:120px;background:linear-gradient(180deg,transparent,rgba(207,234,224,.18) 70%,rgba(207,234,224,.55) 98%,transparent);mix-blend-mode:screen}
+.hudtext{position:absolute;right:58px;top:6px;font-size:13px;color:var(--mint);display:flex;gap:18px;flex-wrap:wrap;justify-content:flex-end}
+.hudtext b{font-weight:600;color:#fff;font-variant-numeric:tabular-nums}
+.target{position:absolute;right:22%;top:44%;width:84px;height:84px;border:2px solid var(--mint);border-radius:4px}
+.target span{position:absolute;left:-2px;top:-26px;white-space:nowrap;font-size:12px;background:var(--mint);color:var(--navy);padding:2px 8px;border-radius:3px;font-weight:600}
+.hero .wrap{position:relative;z-index:2;width:100%;padding:120px max(5vw,16px) clamp(40px,6vw,80px)}
+.hero h1{font-size:clamp(44px,7vw,88px);max-width:13ch;margin-bottom:.3em}
+.hero h1 em{font-style:normal;color:var(--mint)}
+.hero .lead{color:#d7e6e3}
+.heronums{display:grid;grid-template-columns:repeat(3,minmax(0,auto));gap:clamp(20px,4vw,56px);margin-top:34px;justify-content:start}
+.heronums b{display:block;font:700 clamp(32px,4vw,46px)/1 "Barlow Condensed",sans-serif;color:var(--mint);white-space:nowrap}
+.heronums span{font-size:14px;color:#c3d6dc;display:block;margin-top:4px;max-width:20ch}
+/* numbers */
+.big{font:700 clamp(40px,5.5vw,68px)/1 "Barlow Condensed",sans-serif;color:var(--acc);white-space:nowrap;font-variant-numeric:tabular-nums}
+.dark .big{color:var(--mint)}
+.factgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);margin-top:36px}
+.fact{padding:22px 22px 6px 0;border-right:1px solid var(--line)}
+.fact:last-child{border-right:0}
+.fact+.fact{padding-left:22px}
+.fact p{font-size:15px;color:var(--soft);margin-top:8px}
+.factgrid .big{font-size:clamp(30px,3.4vw,50px)}
+/* dots */
+.dots{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:7px;max-width:360px}
+.dots i{aspect-ratio:1;border-radius:50%;background:var(--line);transition:background .4s,transform .4s}
+.dots i.f{background:var(--sea);transform:scale(1.08)}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;color:var(--soft);margin-top:14px}
+.legend span{display:flex;align-items:center;gap:7px}.legend i{width:12px;height:12px;border-radius:50%;display:inline-block}
+/* hbars */
+.hbar{margin:0 0 18px}
+.hbar .t{display:flex;justify-content:space-between;gap:12px;font-size:15px;margin-bottom:6px}
+.hbar .t b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.hbar .tr{height:16px;background:var(--line);border-radius:3px;overflow:hidden}
+.hbar .fl{height:100%;width:0;background:var(--steel);border-radius:3px;transition:width 1.4s cubic-bezier(.2,.7,.2,1)}
+.dark .hbar .tr{background:#ffffff14}.dark .hbar .fl{background:var(--sea)}
+.hbar.hi .fl{background:var(--sea)}.dark .hbar.hi .fl{background:var(--mint)}
+/* timeline */
+.tl{position:relative;margin:30px 0 8px}
+.tl .track{display:grid;grid-template-columns:48fr 24fr 24fr;height:58px;border-radius:8px;overflow:hidden}
+.tl .track div{padding:8px 12px;font-size:14px;font-weight:600;display:flex;align-items:center}
+.tl .s1{background:var(--mint);color:var(--navy)}.tl .s2{background:var(--sea);color:#fff}.tl .s3{background:var(--steel);color:#dfeee9}
+.tl .ticks{display:grid;grid-template-columns:repeat(4,1fr);font-size:13px;color:var(--soft);margin-top:8px}
+.tl .ticks span:last-child{text-align:right}
+.tl .ticks span:nth-child(2),.tl .ticks span:nth-child(3){text-align:center}
+.tl .mk{position:absolute;top:-10px;bottom:22px;left:0;width:2px;background:var(--ink)}
+.tl .mk b{position:absolute;top:-24px;left:50%;transform:translateX(-50%);font-size:13px;background:var(--ink);color:var(--bg);padding:1px 8px;border-radius:3px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chips span{font-size:14px;border:1px solid var(--line);border-radius:99px;padding:6px 14px;background:var(--panel)}
+.dark .chips span{background:#ffffff0d;border-color:#ffffff26}
+/* challenge list */
+.chal{list-style:none;padding:0;margin:0;display:grid;gap:0}
+.chal li{display:grid;grid-template-columns:48px minmax(0,1fr);gap:16px;padding:18px 0;border-top:1px solid var(--line)}
+.chal svg{width:40px;height:40px;color:var(--sea)}
+.chal h4{margin:0 0 4px}.chal p{margin:0;font-size:15.5px;color:var(--soft)}
+.dark .chal p{color:#b9cfd5}.dark .chal li{border-color:#ffffff22}
+/* media */
+.media{position:relative;border-radius:10px;overflow:hidden;background:linear-gradient(135deg,var(--steel),var(--navy))}
+.media img{width:100%;aspect-ratio:16/10;object-fit:cover}
+img.x{opacity:0}
+.media figcaption{position:absolute;left:0;right:0;bottom:0;padding:28px 16px 12px;font-size:13px;color:#e3efec;background:linear-gradient(0deg,rgba(19,27,43,.85),transparent)}
+figure{margin:0}
+/* pixel canvases */
+.pix{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.pix figure{background:var(--navy);border-radius:10px;padding:12px;border:1px solid #ffffff14}
+.pix canvas{width:100%;aspect-ratio:4/3;display:block;border-radius:4px;image-rendering:pixelated}
+.pix figcaption{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:#cfe0dd;font-size:14px;padding-top:10px}
+.pix figcaption b{color:var(--mint)}
+/* table */
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th,td{padding:12px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--soft);font-weight:600}
+td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+.mb{display:flex;align-items:center;gap:10px;min-width:150px}
+.mb i{flex:1;height:8px;background:var(--line);border-radius:4px;overflow:hidden;position:relative}
+.mb i::after{content:"";position:absolute;inset:0;width:var(--w);background:var(--sea);border-radius:4px}
+.mb b{font-variant-numeric:tabular-nums;white-space:nowrap;font-size:14px}
+/* story */
+.story{border-left:3px solid var(--sea);padding:6px 0 6px 22px;margin:28px 0}
+.story p{font-size:18px;line-height:1.55;margin:0}
+.story span{display:block;font-size:13px;color:var(--soft);margin-top:10px}
+/* filter anim */
+.filt{background:var(--navy);border-radius:12px;border:1px solid #ffffff1a;overflow:hidden}
+.filt svg{display:block;width:100%;height:auto}
+.filt .bars{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;padding:16px 18px 18px;border-top:1px solid #ffffff14}
+.filt .bars div{font-size:14px;color:#cfe0dd}
+.filt .bars .tr{height:8px;background:#ffffff14;border-radius:4px;margin-top:8px;overflow:hidden}
+.filt .bars .fl{height:100%;background:var(--mint);border-radius:4px;width:50%}
+.filt .bars .fl.b{background:var(--sea)}
+.filt .bars b{color:#fff;font-variant-numeric:tabular-nums}
+/* innovations */
+.inno{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border-top:1px solid #ffffff26;margin-top:40px}
+.inno div{padding:26px 26px 22px 0;border-bottom:1px solid #ffffff26}
+.inno div:nth-child(odd){border-right:1px solid #ffffff26}
+.inno div:nth-child(even){padding-left:26px}
+.inno h3{font-size:24px}.inno p{font-size:15.5px;margin:0}
+/* formula */
+.formula{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1.2fr);align-items:stretch;gap:12px;margin-top:30px}
+.formula .op{align-self:center;font:600 32px "Barlow Condensed",sans-serif;color:var(--sea)}
+.fx{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px}
+.fx svg{width:34px;height:34px;color:var(--sea);margin-bottom:8px}
+.fx h4{margin:0 0 4px}.fx p{font-size:14px;margin:0;color:var(--soft)}
+.fx.out{background:var(--steel);border-color:var(--steel);color:#fff}.fx.out p{color:#d6e7e2}.fx.out svg{color:var(--mint)}
+.rank{margin-top:26px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--panel)}
+.rank div{display:grid;grid-template-columns:40px minmax(0,1.4fr) minmax(0,2fr) 56px;gap:12px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line);font-size:14.5px}
+.rank div:last-child{border-bottom:0}
+.rank .no{font:700 22px "Barlow Condensed",sans-serif;color:var(--sea)}
+.rank .tr{height:8px;background:var(--line);border-radius:4px;overflow:hidden}.rank .fl{height:100%;background:var(--steel);border-radius:4px}
+.rank b{text-align:right;font-variant-numeric:tabular-nums}
+/* pipeline */
+.pipe{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;margin-top:36px}
+.node{position:relative;padding:0 14px 0 0}
+.node .ic{width:64px;height:64px;border-radius:14px;border:1.5px solid var(--sea);display:grid;place-items:center;background:#ffffff08;position:relative;z-index:1}
+.node .ic svg{width:34px;height:34px;color:var(--mint)}
+.node h4{margin:16px 0 6px;color:#fff}.node p{font-size:14px;margin:0;color:#b9cfd5}
+.node .wire{position:absolute;left:72px;right:8px;top:31px;height:2px;background:linear-gradient(90deg,var(--sea),#5B91A355);overflow:hidden}
+.node .wire::after{content:"";position:absolute;top:-3px;left:-12px;width:12px;height:8px;border-radius:4px;background:var(--mint);box-shadow:0 0 12px var(--mint);animation:pkt 2.2s linear infinite}
+.node:nth-child(2) .wire::after{animation-delay:.45s}.node:nth-child(3) .wire::after{animation-delay:.9s}.node:nth-child(4) .wire::after{animation-delay:1.35s}
+@keyframes pkt{to{left:100%}}
+.offline{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--mint);border:1px solid #CFEAE055;border-radius:99px;padding:6px 14px;margin-top:30px}
+.offline i{width:8px;height:8px;border-radius:50%;background:var(--mint);animation:blink 1.6s ease-in-out infinite}
+@keyframes blink{50%{opacity:.25}}
+/* latency */
+.lat{margin-top:8px}
+/* datasets */
+.ds{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:1px solid var(--line)}
+.ds div{padding:22px 20px 18px 0;border-right:1px solid var(--line)}
+.ds div+div{padding-left:20px}.ds div:last-child{border-right:0}
+.ds .big{font-size:44px}
+.ds h4{margin:10px 0 6px}.ds p{font-size:14.5px;color:var(--soft);margin:0}
+/* metrics */
+.met{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:28px}
+.met div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px}
+.met h4{margin:0 0 6px}.met p{font-size:14px;color:var(--soft);margin:0}
+.met code{display:block;font-size:13.5px;margin-top:10px;color:var(--acc);font-family:inherit;font-weight:600}
+/* altitude */
+.alt svg{width:100%;height:auto;display:block}
+/* risk */
+.risk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:24px}
+.risk div{border-top:2px solid var(--sea);padding-top:14px}
+.risk p{font-size:15px;color:var(--soft);margin:0}
+/* gantt */
+.gantt{display:grid;grid-template-columns:minmax(150px,1.5fr) repeat(5,minmax(0,1fr));gap:7px;align-items:center;font-size:14.5px}
+.gantt .h{font-size:13px;color:var(--soft);font-weight:600;text-align:center}
+.gantt .c{height:24px;border-radius:4px;background:var(--line)}
+.gantt .c.on{background:var(--steel)}.gantt .c.on.s{background:var(--sea)}
+/* parts */
+.parts{list-style:none;margin:0;padding:0}
+.parts li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:14px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
+.parts li span{color:var(--soft)}
+/* conclusion */
+.concl{font:600 clamp(24px,3vw,34px)/1.3 "Barlow Condensed",sans-serif;max-width:32ch;color:#fff;margin:0 0 24px}
+ol.refs{padding-left:20px;font-size:14.5px;columns:2;column-gap:40px}
+ol.refs li{margin-bottom:8px;break-inside:avoid;overflow-wrap:anywhere}
+footer{background:var(--navy);color:#a9c4cc;font-size:14px;border-top:1px solid #ffffff14}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 32px;justify-content:space-between}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s ease}
+.rv.in{opacity:1;transform:none}
+@media(max-width:1000px){.pipe{grid-template-columns:1fr;gap:22px}.node{display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;padding:0}.node h4{margin-top:4px}.node .wire{display:none}.formula{grid-template-columns:1fr}.formula .op{text-align:center;line-height:.6}}
+@media(max-width:900px){.cols,.cols.even,.cols.rev{grid-template-columns:1fr}.sticky{position:static}.factgrid,.ds,.met{grid-template-columns:repeat(2,minmax(0,1fr))}.fact:nth-child(2),.ds div:nth-child(2){border-right:0}.fact:nth-child(3),.ds div:nth-child(3){padding-left:0}.inno{grid-template-columns:1fr}.inno div:nth-child(odd){border-right:0}.inno div:nth-child(even){padding-left:0}.risk{grid-template-columns:1fr}ol.refs{columns:1}}
+@media(max-width:600px){.links{margin-left:0;width:100%}.heronums{grid-template-columns:1fr 1fr}.pix{grid-template-columns:1fr}.factgrid,.ds,.met{grid-template-columns:1fr}.fact,.ds div{border-right:0!important;padding-left:0!important}.gantt{font-size:13px;grid-template-columns:minmax(110px,1.6fr) repeat(5,minmax(0,1fr))}.rank div{grid-template-columns:30px minmax(0,1fr) 48px}.rank .tr{display:none}.target,.hudtext{display:none}.parts li{grid-template-columns:1fr;gap:2px}table{font-size:13px}}
+@media(prefers-reduced-motion:no-preference){.scanline{animation:scan 5.5s cubic-bezier(.45,0,.55,1) infinite}@keyframes scan{from{transform:translateY(-120px)}to{transform:translateY(calc(min(92vh,820px)))}}.target{animation:lock 5.5s ease-in-out infinite}@keyframes lock{0%,35%{opacity:0;transform:scale(1.6)}48%,90%{opacity:1;transform:scale(1)}100%{opacity:0}}.hero>img{animation:drift 26s ease-in-out infinite alternate}@keyframes drift{to{transform:scale(1.08) translate(-1.5%,-1%)}}}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.node .wire::after,.offline i{animation:none}.scanline,.target{display:none}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+<a class="logo" href="#top"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 545 140" class="lg" role="img" aria-label="EnkazGöz"><g transform="translate(4,-16) scale(1.45)"><defs><clipPath id="chd"><path d="M10 60 C32 27 88 27 110 60 C88 93 32 93 10 60 Z"/></clipPath>
+<radialGradient id="ghd"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#CFEAE0"/><stop offset="1" stop-color="#5B91A3"/></radialGradient></defs>
+<g clip-path="url(#chd)"><path fill="#5B91A3" d="M0 100 V69 H17 V58 H29 V69 L36 69 L42 63 L49 71 L55 66 L61 73 L68 65 L75 71 L81 64 V55 H93 V65 H100 V61 H120 V100 Z"/></g>
+<path d="M10 60 C32 27 88 27 110 60 C88 93 32 93 10 60 Z" fill="none" stroke="#CFEAE0" stroke-width="6" stroke-linejoin="round"/>
+<circle cx="60" cy="49" r="14" fill="#5B91A3"/><circle cx="60" cy="49" r="7.5" fill="url(#ghd)"/>
+<g fill="none" stroke="#CFEAE0" stroke-width="3" stroke-linecap="round"><path d="M39 36 V28 H47 M73 28 H81 V36 M81 62 V70 H73 M47 70 H39 V62"/></g></g><path d="M228.304 30.415999999999997H208.24Q207.76 30.415999999999997 207.76 30.896V46.064Q207.76 46.544 208.24 46.544H219.76Q220.24 46.544 220.57600000000002 46.879999999999995Q220.912 47.216 220.912 47.696V57.007999999999996Q220.912 57.488 220.57600000000002 57.824Q220.24 58.16 219.76 58.16H208.24Q207.76 58.16 207.76 58.64V73.904Q207.76 74.384 208.24 74.384H228.304Q228.784 74.384 229.12 74.72Q229.45600000000002 75.056 229.45600000000002 75.536V84.848Q229.45600000000002 85.328 229.12 85.664Q228.784 86.0 228.304 86.0H195.376Q194.896 86.0 194.56 85.664Q194.224 85.328 194.224 84.848V19.951999999999998Q194.224 19.471999999999994 194.56 19.135999999999996Q194.896 18.799999999999997 195.376 18.799999999999997H228.304Q228.784 18.799999999999997 229.12 19.135999999999996Q229.45600000000002 19.471999999999994 229.45600000000002 19.951999999999998V29.263999999999996Q229.45600000000002 29.744 229.12 30.08Q228.784 30.415999999999997 228.304 30.415999999999997Z M271.696 52.304V84.848Q271.696 85.328 271.36 85.664Q271.024 86.0 270.544 86.0H259.312Q258.832 86.0 258.496 85.664Q258.16 85.328 258.16 84.848V53.36Q258.16 50.576 257.05600000000004 49.04Q255.952 47.504 253.84 47.504Q251.632 47.504 250.43200000000002 49.087999999999994Q249.232 50.672 249.232 53.552V84.848Q249.232 85.328 248.89600000000002 85.664Q248.56 86.0 248.08 86.0H236.848Q236.368 86.0 236.03199999999998 85.664Q235.696 85.328 235.696 84.848V37.808Q235.696 37.327999999999996 236.03199999999998 36.992Q236.368 36.656 236.848 36.656H248.08Q248.56 36.656 248.89600000000002 36.992Q249.232 37.327999999999996 249.232 37.808V39.632Q249.232 39.92 249.47199999999998 39.92Q249.712 39.92 250.096 39.536Q253.168 35.888 258.64 35.888Q265.168 35.888 268.432 40.208Q271.696 44.528 271.696 52.304Z M278.608 84.848V19.951999999999998Q278.608 19.471999999999994 278.94399999999996 19.135999999999996Q279.28 18.799999999999997 279.76 18.799999999999997H290.99199999999996Q291.472 18.799999999999997 291.808 19.135999999999996Q292.144 19.471999999999994 292.144 19.951999999999998V51.728Q292.144 52.112 292.336 52.16Q292.52799999999996 52.208 292.71999999999997 51.92L301.072 37.424Q301.45599999999996 36.656 302.512 36.656H314.032Q314.70399999999995 36.656 314.94399999999996 37.04Q315.18399999999997 37.424 314.79999999999995 38.0L304.43199999999996 54.128Q304.24 54.512 304.33599999999996 54.8L316.048 84.656Q316.144 84.848 316.144 85.136Q316.144 86.0 315.08799999999997 86.0H303.472Q302.512 86.0 302.224 85.04L296.08 66.032Q295.984 65.744 295.792 65.696Q295.59999999999997 65.648 295.50399999999996 65.936L292.33599999999996 70.928Q292.144 71.312 292.144 71.504V84.848Q292.144 85.328 291.808 85.664Q291.472 86.0 290.99199999999996 86.0H279.76Q279.28 86.0 278.94399999999996 85.664Q278.608 85.328 278.608 84.848Z M357.904 51.92V84.848Q357.904 85.328 357.568 85.664Q357.23199999999997 86.0 356.75199999999995 86.0H345.52Q345.03999999999996 86.0 344.70399999999995 85.664Q344.36799999999994 85.328 344.36799999999994 84.848V82.736Q344.36799999999994 82.448 344.17599999999993 82.352Q343.984 82.256 343.792 82.544Q340.62399999999997 86.576 333.99999999999994 86.768Q328.43199999999996 86.768 324.352 83.696Q320.272 80.624 320.272 71.984Q320.272 63.056 325.216 59.696Q330.15999999999997 56.336 339.472 56.336H343.888Q344.36799999999994 56.336 344.36799999999994 55.855999999999995V53.455999999999996Q344.36799999999994 50.864 342.97599999999994 49.184Q341.58399999999995 47.504 339.472 47.504Q337.84 47.504 336.736 48.512Q335.63199999999995 49.519999999999996 335.34399999999994 51.344Q335.248 52.496 334.09599999999995 52.496L322.57599999999996 52.4Q321.424 52.4 321.424 51.248Q321.90399999999994 44.24 326.89599999999996 40.064Q331.888 35.888 339.568 35.888Q347.72799999999995 35.888 352.816 40.304Q357.904 44.72 357.904 51.92ZM344.36799999999994 70.832V66.32Q344.36799999999994 65.84 343.888 65.84H339.95199999999994Q337.35999999999996 65.84 335.77599999999995 67.328Q334.19199999999995 68.816 334.19199999999995 71.408Q334.19199999999995 73.80799999999999 335.39199999999994 75.056Q336.592 76.304 338.60799999999995 76.304Q340.816 76.304 342.592 74.816Q344.36799999999994 73.328 344.36799999999994 70.832Z M362.608 84.848V74.48Q362.608 73.712 362.992 73.03999999999999L377.968 49.424Q378.256 48.848 377.68 48.848H364.336Q363.856 48.848 363.52 48.512Q363.18399999999997 48.176 363.18399999999997 47.696V37.808Q363.18399999999997 37.327999999999996 363.52 36.992Q363.856 36.656 364.336 36.656H393.23199999999997Q393.712 36.656 394.048 36.992Q394.384 37.327999999999996 394.384 37.808V48.08Q394.384 48.848 394.0 49.519999999999996L378.448 73.136Q378.15999999999997 73.712 378.736 73.712H393.808Q394.288 73.712 394.624 74.048Q394.96 74.384 394.96 74.864V84.848Q394.96 85.328 394.624 85.664Q394.288 86.0 393.808 86.0H363.76Q363.28 86.0 362.94399999999996 85.664Q362.608 85.328 362.608 84.848Z" fill="#ffffff"/><path d="M401.952 68.624V36.176Q401.952 27.92 407.18399999999997 22.976Q412.416 18.031999999999996 421.056 18.031999999999996Q429.69599999999997 18.031999999999996 434.976 23.023999999999997Q440.256 28.016 440.256 36.272V39.92Q440.256 40.4 439.91999999999996 40.736Q439.584 41.071999999999996 439.104 41.071999999999996H427.872Q427.392 41.071999999999996 427.056 40.736Q426.71999999999997 40.4 426.71999999999997 39.92V36.08Q426.71999999999997 33.199999999999996 425.18399999999997 31.423999999999996Q423.64799999999997 29.647999999999996 421.056 29.647999999999996Q418.56 29.647999999999996 417.024 31.423999999999996Q415.488 33.199999999999996 415.488 36.08V68.72Q415.488 71.6 417.024 73.376Q418.56 75.152 421.056 75.152Q423.64799999999997 75.152 425.18399999999997 73.376Q426.71999999999997 71.6 426.71999999999997 68.72V61.04Q426.71999999999997 60.56 426.24 60.56H422.01599999999996Q421.536 60.56 421.2 60.224000000000004Q420.864 59.888 420.864 59.408V50.864Q420.864 50.384 421.2 50.048Q421.536 49.711999999999996 422.01599999999996 49.711999999999996H439.104Q439.584 49.711999999999996 439.91999999999996 50.048Q440.256 50.384 440.256 50.864V68.624Q440.256 76.88 434.976 81.824Q429.69599999999997 86.768 421.056 86.768Q412.416 86.768 407.18399999999997 81.824Q401.952 76.88 401.952 68.624Z M446.496 70.64V52.016Q446.496 44.72 451.392 40.304Q456.288 35.888 464.736 35.888Q473.28 35.888 478.176 40.304Q483.072 44.72 483.072 52.016V70.64Q483.072 78.128 478.224 82.44800000000001Q473.376 86.768 464.736 86.768Q456.192 86.768 451.344 82.44800000000001Q446.496 78.128 446.496 70.64ZM469.536 69.584V52.976Q469.536 50.576 468.192 49.04Q466.84799999999996 47.504 464.736 47.504Q462.62399999999997 47.504 461.328 49.04Q460.032 50.576 460.032 52.976V69.584Q460.032 71.984 461.328 73.52Q462.62399999999997 75.056 464.736 75.056Q466.84799999999996 75.056 468.192 73.52Q469.536 71.984 469.536 69.584ZM465.984 23.503999999999998Q465.984 20.144000000000005 468.096 18.032000000000004Q470.20799999999997 15.920000000000002 473.568 15.920000000000002Q476.92799999999994 15.920000000000002 479.03999999999996 18.032000000000004Q481.152 20.144000000000005 481.152 23.503999999999998Q481.152 26.768 478.99199999999996 28.928Q476.83199999999994 31.088 473.568 31.088Q470.304 31.088 468.144 28.928Q465.984 26.768 465.984 23.503999999999998ZM448.32 23.503999999999998Q448.32 20.144000000000005 450.432 18.032000000000004Q452.544 15.920000000000002 455.904 15.920000000000002Q459.26399999999995 15.920000000000002 461.376 18.032000000000004Q463.488 20.144000000000005 463.488 23.503999999999998Q463.488 26.768 461.328 28.928Q459.16799999999995 31.088 455.904 31.088Q452.64 31.088 450.48 28.928Q448.32 26.768 448.32 23.503999999999998Z M487.68 84.848V74.48Q487.68 73.712 488.064 73.03999999999999L503.04 49.424Q503.328 48.848 502.752 48.848H489.408Q488.928 48.848 488.592 48.512Q488.256 48.176 488.256 47.696V37.808Q488.256 37.327999999999996 488.592 36.992Q488.928 36.656 489.408 36.656H518.304Q518.784 36.656 519.12 36.992Q519.456 37.327999999999996 519.456 37.808V48.08Q519.456 48.848 519.072 49.519999999999996L503.52 73.136Q503.23199999999997 73.712 503.808 73.712H518.88Q519.36 73.712 519.696 74.048Q520.032 74.384 520.032 74.864V84.848Q520.032 85.328 519.696 85.664Q519.36 86.0 518.88 86.0H488.832Q488.352 86.0 488.01599999999996 85.664Q487.68 85.328 487.68 84.848Z" fill="#CFEAE0"/><path d="M193.7470703125 107.2587890625V105.6318359375H203.35107421875V107.2587890625H199.5078125V118.0H197.60693359375V107.2587890625Z M208.0677734375 118.0V105.6318359375H215.85390625V107.2587890625H209.9603515625V110.9443359375H215.43056640625V112.56298828125H209.9603515625V116.373046875H215.9037109375V118.0Z M220.91923828125 118.0V105.6318359375H225.35185546875Q226.77958984375 105.6318359375 227.7341796875 106.125732421875Q228.68876953125 106.61962890625 229.1619140625 107.49951171875Q229.63505859375 108.37939453125 229.63505859375 109.5166015625Q229.63505859375 110.662109375 229.157763671875 111.521240234375Q228.68046875 112.38037109375 227.72587890625 112.853515625Q226.7712890625 113.32666015625 225.33525390625 113.32666015625H222.006640625V111.7080078125H225.15263671875Q226.06572265625 111.7080078125 226.626025390625 111.446533203125Q227.186328125 111.18505859375 227.451953125 110.6953125Q227.717578125 110.20556640625 227.717578125 109.5166015625Q227.717578125 108.8193359375 227.451953125 108.31298828125Q227.186328125 107.806640625 226.621875 107.528564453125Q226.057421875 107.25048828125 225.13603515625 107.25048828125H222.81181640625V118.0ZM227.95 118.0 224.95341796875 112.41357421875H227.053515625L230.09990234375 118.0Z M234.53437499999998 118.0V105.6318359375H237.32343749999998L240.02119140624998 112.72900390625Q240.13740234374998 113.04443359375 240.28266601562498 113.52587890625Q240.42792968749998 114.00732421875 240.58564453124998 114.57177734375Q240.74335937499998 115.13623046875 240.88447265624998 115.68408203125Q241.02558593749998 116.23193359375 241.13349609374998 116.671875H240.73505859374998Q240.84296874999998 116.2568359375 240.98408203124998 115.713134765625Q241.12519531249998 115.16943359375 241.28291015624998 114.60498046875Q241.44062499999998 114.04052734375 241.59003906249998 113.54248046875Q241.73945312499998 113.04443359375 241.85566406249998 112.72900390625L244.51191406249998 105.6318359375H247.31757812499998V118.0H245.43330078124998V111.3427734375Q245.43330078124998 110.9609375 245.44160156249998 110.4296875Q245.44990234374998 109.8984375 245.46235351562498 109.304931640625Q245.47480468749998 108.71142578125 245.48725585937498 108.10546875Q245.49970703124998 107.49951171875 245.50800781249998 106.943359375H245.64912109374998Q245.48310546874998 107.54931640625 245.28803710937498 108.192626953125Q245.09296874999998 108.8359375 244.90620117187498 109.43359375Q244.71943359374998 110.03125 244.54926757812498 110.525146484375Q244.37910156249998 111.01904296875 244.26289062499998 111.3427734375L241.73115234374998 118.0H240.11249999999998L237.54755859374998 111.3427734375Q237.42304687499998 111.02734375 237.26118164062498 110.541748046875Q237.09931640624998 110.05615234375 236.90839843749998 109.462646484375Q236.71748046874998 108.869140625 236.51826171874998 108.225830078125Q236.31904296874998 107.58251953125 236.11982421874998 106.943359375H236.28583984374998Q236.30244140624998 107.44970703125 236.31489257812498 108.043212890625Q236.32734374999998 108.63671875 236.33979492187498 109.24267578125Q236.35224609374998 109.8486328125 236.36469726562498 110.392333984375Q236.37714843749998 110.93603515625 236.37714843749998 111.3427734375V118.0Z M251.70224609374998 118.0 256.10166015625 105.6318359375H258.42587890625L262.90830078125 118.0H260.8580078125L258.45078125 111.11865234375Q258.1685546875 110.2802734375 257.832373046875 109.14306640625Q257.49619140625 108.005859375 257.05625 106.412109375H257.4380859375Q257.01474609375 108.0224609375 256.678564453125 109.172119140625Q256.3423828125 110.32177734375 256.08505859375 111.11865234375L253.75253906249998 118.0ZM254.08457031249998 114.73779296875V113.16064453125H260.51767578125V114.73779296875Z M267.30126953125 118.0V105.6318359375H269.19384765625V116.373046875H274.796875V118.0Z  M290.66337890625005 118.0H287.60869140625005V116.33984375H290.56376953125005Q291.96660156250005 116.33984375 292.89628906250005 115.81689453125Q293.82597656250005 115.2939453125 294.29082031250005 114.277099609375Q294.75566406250005 113.26025390625 294.75566406250005 111.79931640625Q294.75566406250005 110.3466796875 294.29497070312505 109.34228515625Q293.83427734375005 108.337890625 292.92534179687505 107.81494140625Q292.01640625000005 107.2919921875 290.66337890625005 107.2919921875H287.54228515625005V105.6318359375H290.78789062500005Q292.61406250000005 105.6318359375 293.91728515625005 106.37060546875Q295.22050781250005 107.109375 295.91777343750005 108.491455078125Q296.61503906250005 109.87353515625 296.61503906250005 111.79931640625Q296.61503906250005 113.7333984375 295.91362304687505 115.11962890625Q295.21220703125005 116.505859375 293.87993164062505 117.2529296875Q292.54765625000005 118.0 290.66337890625005 118.0ZM288.53837890625005 105.6318359375V118.0H286.64580078125005V105.6318359375Z M301.51435546875007 118.0V105.6318359375H305.94697265625007Q307.37470703125007 105.6318359375 308.32929687500007 106.125732421875Q309.28388671875007 106.61962890625 309.75703125000007 107.49951171875Q310.23017578125007 108.37939453125 310.23017578125007 109.5166015625Q310.23017578125007 110.662109375 309.75288085937507 111.521240234375Q309.27558593750007 112.38037109375 308.32099609375007 112.853515625Q307.36640625000007 113.32666015625 305.93037109375007 113.32666015625H302.60175781250007V111.7080078125H305.74775390625007Q306.66083984375007 111.7080078125 307.22114257812507 111.446533203125Q307.78144531250007 111.18505859375 308.04707031250007 110.6953125Q308.31269531250007 110.20556640625 308.31269531250007 109.5166015625Q308.31269531250007 108.8193359375 308.04707031250007 108.31298828125Q307.78144531250007 107.806640625 307.21699218750007 107.528564453125Q306.65253906250007 107.25048828125 305.73115234375007 107.25048828125H303.40693359375007V118.0ZM308.54511718750007 118.0 305.54853515625007 112.41357421875H307.64863281250007L310.69501953125007 118.0Z M320.2842773437501 118.166015625Q318.6822265625001 118.166015625 317.4163574218751 117.406494140625Q316.1504882812501 116.64697265625 315.4241699218751 115.223388671875Q314.6978515625001 113.7998046875 314.6978515625001 111.82421875Q314.6978515625001 109.84033203125 315.4241699218751 108.416748046875Q316.1504882812501 106.9931640625 317.4163574218751 106.2294921875Q318.6822265625001 105.4658203125 320.2842773437501 105.4658203125Q321.8863281250001 105.4658203125 323.1438964843751 106.2294921875Q324.4014648437501 106.9931640625 325.1277832031251 108.416748046875Q325.8541015625001 109.84033203125 325.8541015625001 111.82421875Q325.8541015625001 113.7998046875 325.1277832031251 115.223388671875Q324.4014648437501 116.64697265625 323.1438964843751 117.406494140625Q321.8863281250001 118.166015625 320.2842773437501 118.166015625ZM320.2842773437501 116.439453125Q321.3384765625001 116.439453125 322.1727050781251 115.912353515625Q323.0069335937501 115.38525390625 323.4925292968751 114.351806640625Q323.9781250000001 113.318359375 323.9781250000001 111.82421875Q323.9781250000001 110.3134765625 323.4925292968751 109.280029296875Q323.0069335937501 108.24658203125 322.1727050781251 107.719482421875Q321.3384765625001 107.1923828125 320.2842773437501 107.1923828125Q319.2217773437501 107.1923828125 318.3833984375001 107.7236328125Q317.5450195312501 108.2548828125 317.0594238281251 109.288330078125Q316.5738281250001 110.32177734375 316.5738281250001 111.82421875Q316.5738281250001 113.318359375 317.0594238281251 114.34765625Q317.5450195312501 115.376953125 318.3833984375001 115.908203125Q319.2217773437501 116.439453125 320.2842773437501 116.439453125Z M330.7617187500001 118.0V105.6318359375H332.9448242187501L337.6015625000001 112.99462890625Q337.8339843750001 113.35986328125 338.1245117187501 113.8662109375Q338.4150390625001 114.37255859375 338.7387695312501 115.007568359375Q339.0625000000001 115.642578125 339.3779296875001 116.3896484375H339.1455078125001Q339.0708007812501 115.68408203125 339.0334472656251 114.990966796875Q338.9960937500001 114.2978515625 338.9794921875001 113.69189453125Q338.9628906250001 113.0859375 338.9628906250001 112.6708984375V105.6318359375H340.8803710937501V118.0H338.6889648437501L334.5136718750001 111.41748046875Q334.1816406250001 110.8779296875 333.8620605468751 110.330078125Q333.5424804687501 109.7822265625 333.1564941406251 109.064208984375Q332.7705078125001 108.34619140625 332.2143554687501 107.31689453125H332.5131835937501Q332.5546875000001 108.22998046875 332.5961914062501 109.022705078125Q332.6376953125001 109.8154296875 332.6584472656251 110.425537109375Q332.6791992187501 111.03564453125 332.6791992187501 111.40087890625V118.0Z  M356.83818359375016 117.2197265625V109.03515625H358.47343750000016V117.2197265625ZM353.56767578125016 113.8994140625V112.35546875H361.74394531250016V113.8994140625Z  M378.0420898437502 118.0V113.07763671875L373.4849609375002 105.6318359375H375.6929687500002L378.0171875000002 109.57470703125Q378.4073242187502 110.22216796875 378.7020019531252 110.81982421875Q378.9966796875002 111.41748046875 379.3121093750002 112.29736328125H378.7061523437502Q379.0215820312502 111.40087890625 379.3162597656252 110.799072265625Q379.6109375000002 110.197265625 379.9761718750002 109.57470703125L382.2754882812502 105.6318359375H384.4751953125002L379.9346679687502 113.07763671875V118.0Z M387.9218750000002 118.0 392.3212890625002 105.6318359375H394.6455078125002L399.1279296875002 118.0H397.0776367187502L394.6704101562502 111.11865234375Q394.3881835937502 110.2802734375 394.0520019531252 109.14306640625Q393.7158203125002 108.005859375 393.2758789062502 106.412109375H393.6577148437502Q393.2343750000002 108.0224609375 392.8981933593752 109.172119140625Q392.5620117187502 110.32177734375 392.3046875000002 111.11865234375L389.9721679687502 118.0ZM390.3041992187502 114.73779296875V113.16064453125H396.7373046875002V114.73779296875Z M403.52089843750025 118.0V105.6318359375H407.95351562500025Q409.38125000000025 105.6318359375 410.33583984375025 106.1630859375Q411.29042968750025 106.6943359375 411.76357421875025 107.59912109375Q412.23671875000025 108.50390625 412.23671875000025 109.6494140625Q412.23671875000025 110.794921875 411.75942382812525 111.703857421875Q411.28212890625025 112.61279296875 410.32753906250025 113.139892578125Q409.37294921875025 113.6669921875 407.93691406250025 113.6669921875H404.90712890625025V112.06494140625H407.75429687500025Q408.66738281250025 112.06494140625 409.23183593750025 111.74951171875Q409.79628906250025 111.43408203125 410.05776367187525 110.88623046875Q410.31923828125025 110.33837890625 410.31923828125025 109.6494140625Q410.31923828125025 108.9521484375 410.05776367187525 108.408447265625Q409.79628906250025 107.86474609375 409.22768554687525 107.5576171875Q408.65908203125025 107.25048828125 407.73769531250025 107.25048828125H405.41347656250025V118.0Z M416.0818359375003 118.0 420.4812500000003 105.6318359375H422.8054687500003L427.2878906250003 118.0H425.2375976562503L422.8303710937503 111.11865234375Q422.5481445312503 110.2802734375 422.2119628906253 109.14306640625Q421.8757812500003 108.005859375 421.4358398437503 106.412109375H421.8176757812503Q421.3943359375003 108.0224609375 421.0581542968753 109.172119140625Q420.7219726562503 110.32177734375 420.4646484375003 111.11865234375L418.1321289062503 118.0ZM418.4641601562503 114.73779296875V113.16064453125H424.8972656250003V114.73779296875Z M435.2916992187503 118.0V113.07763671875L430.7345703125003 105.6318359375H432.9425781250003L435.2667968750003 109.57470703125Q435.6569335937503 110.22216796875 435.9516113281253 110.81982421875Q436.2462890625003 111.41748046875 436.5617187500003 112.29736328125H435.9557617187503Q436.2711914062503 111.40087890625 436.5658691406253 110.799072265625Q436.8605468750003 110.197265625 437.2257812500003 109.57470703125L439.5250976562503 105.6318359375H441.7248046875003L437.1842773437503 113.07763671875V118.0Z  M452.91796875000034 118.0V116.7548828125L458.27197265625034 108.91064453125Q458.67871093750034 108.3212890625 459.14770507812534 107.73193359375Q459.61669921875034 107.142578125 460.08154296875034 106.5615234375L460.26416015625034 107.17578125Q459.47558593750034 107.23388671875 458.68286132812534 107.246337890625Q457.89013671875034 107.2587890625 457.10986328125034 107.2587890625H452.86816406250034V105.6318359375H461.73339843750034V106.8935546875L456.46240234375034 114.60498046875Q456.03076171875034 115.2275390625 455.54516601562534 115.845947265625Q455.05957031250034 116.46435546875 454.56982421875034 117.0703125L454.38720703125034 116.4560546875Q455.18408203125034 116.39794921875 455.98095703125034 116.385498046875Q456.77783203125034 116.373046875 457.57470703125034 116.373046875H461.78320312500034V118.0Z M466.74062500000036 118.0V105.6318359375H474.52675781250036V107.2587890625H468.63320312500036V110.9443359375H474.10341796875036V112.56298828125H468.63320312500036V116.373046875H474.57656250000036V118.0Z M480.9368164062504 114.712890625V112.8203125Q481.3435546875004 112.19775390625 481.7461425781254 111.64990234375Q482.1487304687504 111.10205078125 482.5886718750004 110.57080078125Q483.0286132812504 110.03955078125 483.5266601562504 109.47509765625L486.9963867187504 105.6318359375H489.4036132812504L484.1492187500004 111.41748046875L484.0247070312504 111.392578125ZM479.5920898437504 118.0V105.6318359375H481.4846679687504V109.5830078125L481.4514648437504 112.4052734375L481.4846679687504 113.3349609375V118.0ZM487.2122070312504 118.0 483.0037109375004 111.94873046875 484.1907226562504 110.49609375 489.4534179687504 118.0Z M492.9333007812504 118.0 497.3327148437504 105.6318359375H499.6569335937504L504.1393554687504 118.0H502.0890625000004L499.6818359375004 111.11865234375Q499.3996093750004 110.2802734375 499.0634277343754 109.14306640625Q498.7272460937504 108.005859375 498.2873046875004 106.412109375H498.6691406250004Q498.2458007812504 108.0224609375 497.9096191406254 109.172119140625Q497.5734375000004 110.32177734375 497.3161132812504 111.11865234375L494.9835937500004 118.0ZM495.3156250000004 114.73779296875V113.16064453125H501.7487304687504V114.73779296875Z" fill="#a9c4cc"/></svg></a>
+<div class="links" id="links">
+<a href="#sorun">Sorun</a><a href="#zaman">72 saat</a><a href="#literatur">Literatür</a><a href="#ozgun">Özgün yön</a><a href="#mimari">Mimari</a><a href="#yontem">Yöntem</a><a href="#riskler">Riskler</a><a href="#plan">Plan</a><a href="#kaynak">Kaynaklar</a><a href="simulasyon/" style="color:#CFEAE0">3D simülasyon</a>
+</div></div></nav>
+
+<header class="hero" id="top">
+<div class="fallback"></div>
+<img src="https://d8j0ntlcm91z4.cloudfront.net/user_3GzlgUEaIvEV1hb5VLe2f9bZLy1/hf_20261203_062649_d034b06e-3cca-48b9-998e-0c6dd53eb16e.png" onerror="this.onerror=null;this.src='img/g1.png'" alt="Depremden hasar görmüş bir mahallenin üzerinde şafakta uçan termal kameralı dron">
+<div class="shade"></div>
+<div class="hud" aria-hidden="true"><i></i><i></i><i></i><i></i>
+<div class="scanline"></div>
+<div class="hudtext"><span>İrtifa <b id="alt">35</b> m</span><span>Mod <b>RGB + termal</b></span><span>Bağlantı <b>çevrimdışı</b></span><span>Kare <b id="frm">0001</b></span></div>
+<div class="target"><span>Olası canlı · %87</span></div>
+</div>
+<div class="wrap">
+<div class="kick" style="color:#CFEAE0">TÜBİTAK 2204-A Lise Öğrencileri Araştırma Projeleri · Proje raporu</div>
+<h1>Enkazın altını <em>dakikalar içinde</em> görmek</h1>
+<p class="lead">EnkazGöz; termal ve normal kamerayı aynı dronda birleştiren, yapay zekâyı internetsiz çalışan bir kenar bilgisayarında koşturan ve sonucu arama ekiplerine hazır bir öncelik listesi olarak veren bir arama kurtarma destek sistemidir.</p>
+<div class="heronums">
+<div><b data-count="72" data-suf=" saat">0</b><span>Kurtarmanın en kritik zaman penceresi</span></div>
+<div><b data-count="39.63" data-dec="2" data-suf=" ms">0</b><span>Hedeflenen karar gecikmesi (Jetson Orin Nano)</span></div>
+<div><b data-count="92.7" data-dec="1" data-pre="%">0</b><span>Literatürde hasar segmentasyonu mAP50 değeri</span></div>
+</div>
+</div>
+</header>
+
+<section class="band" id="sorun">
+<div class="wrap">
+<div class="cols">
+<div class="rv">
+<div class="kick">Bölüm 1 · Giriş ve sorunun önemi</div>
+<h2>Bazı Avrupa ülkelerinden büyük bir yıkım alanı</h2>
+</div>
+<div class="rv">
+<p class="lead">6 Şubat 2023'te Kahramanmaraş merkezli Pazarcık (Mw 7,7) ve Elbistan (Mw 7,6) depremleri ve ardından Hatay merkezli Mw 6,4 kırılma, Türkiye'nin 11 ilinde yaklaşık 108 bin kilometrekarelik bir alanı yıktı.</p>
+<p>Strateji ve Bütçe Başkanlığı'nın resmî değerlendirme raporuna göre bölgede yaşayan 14 milyonu aşkın kişi afetten doğrudan etkilendi; 50.000'i aşkın vatandaş hayatını kaybetti, 100.000'den fazla kişi yaralandı.</p>
+</div>
+</div>
+<div class="factgrid rv">
+<div class="fact"><div class="big" data-count="11" data-suf=" il">0</div><p>Depremden etkilenen il sayısı</p></div>
+<div class="fact"><div class="big" data-count="108812" data-suf=" km²">0</div><p>Yıkımın yayıldığı toplam alan</p></div>
+<div class="fact"><div class="big" data-count="50000" data-suf="+">0</div><p>Resmî verilere göre hayatını kaybeden vatandaş</p></div>
+<div class="fact"><div class="big" data-count="100000" data-suf="+">0</div><p>Yaralı sayısı</p></div>
+</div>
+
+<div class="cols even" style="margin-top:clamp(48px,7vw,96px)">
+<div class="rv">
+<h3>Her 100 kişiden 16'sı afetin içindeydi</h3>
+<p>Adrese Dayalı Nüfus Kayıt Sistemi verilerine göre 14.013.496 kişi, yani ülke nüfusunun %16,4'ü deprem bölgesinde yaşıyordu.</p>
+<div class="dots" id="dots" role="img" aria-label="100 kişiden 16'sı deprem bölgesinde"></div>
+<div class="legend"><span><i style="background:var(--sea)"></i>Deprem bölgesinde yaşayan</span><span><i style="background:var(--line)"></i>Ülkenin geri kalanı</span></div>
+</div>
+<div class="rv">
+<h3>Hasar tespiti yapılan 1.712.182 bina</h3>
+<p>6 Mart 2023 itibarıyla incelenen binaların %13,6'sı yıkık, acilen yıkılacak ya da ağır hasarlı çıktı.</p>
+<div id="dmg">
+<div class="hbar hi"><div class="t"><span>Ağır hasarlı, oturulamaz</span><b>179.786</b></div><div class="tr"><div class="fl" data-w="100"></div></div></div>
+<div class="hbar"><div class="t"><span>Tamamen çöken</span><b>35.355</b></div><div class="tr"><div class="fl" data-w="19.67"></div></div></div>
+<div class="hbar"><div class="t"><span>Acil yıkılacak</span><b>17.491</b></div><div class="tr"><div class="fl" data-w="9.73"></div></div></div>
+</div>
+<p class="note">Toplamda 518.009 bağımsız konut ünitesi yıkık ya da ağır hasarlı. Kaynak: T.C. Cumhurbaşkanlığı Strateji ve Bütçe Başkanlığı.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band dark" id="zaman">
+<div class="wrap">
+<div class="cols">
+<div class="rv">
+<div class="kick">Zamanla yarış</div>
+<h2>Altın saatler: ilk 48–72 saat</h2>
+<p>Afet yönetimi literatüründe enkaz altındakilerin hayatta kalma olasılığının en yüksek olduğu dönem ilk 48 ila 72 saattir. Bu pencere aşıldığında hipotermi, susuzluk ve ezilme sendromu nedeniyle canlı kurtarma oranları hızla düşer.</p>
+</div>
+<div class="rv">
+<div class="tl" id="tl">
+<div class="mk" id="mk"><b id="mkt">0. saat</b></div>
+<div class="track"><div class="s1">Altın saatler</div><div class="s2">Kritik</div><div class="s3">Şans düşer</div></div>
+<div class="ticks"><span>0 sa</span><span>48 sa</span><span>72 sa</span><span>96 sa</span></div>
+</div>
+<div class="chips"><span>Hipotermi</span><span>Dehidrasyon</span><span>Ezilme sendromu</span><span>Artçı sarsıntılar</span></div>
+</div>
+</div>
+
+<div class="cols rev" style="margin-top:clamp(48px,7vw,96px);align-items:center">
+<figure class="media rv"><img src="https://d8j0ntlcm91z4.cloudfront.net/user_3GzlgUEaIvEV1hb5VLe2f9bZLy1/hf_20261203_062649_3f465e6c-7102-4452-8dbe-6967616ca9d1.png" onerror="this.onerror=null;this.src='img/g2.png'" alt="Turuncu üniformalı arama kurtarma ekibi enkazda sessizlik isteyerek dinliyor" loading="lazy"><figcaption>Geleneksel yöntemler: sessizlik anı, dinleme ve köpekle arama.</figcaption></figure>
+<div class="rv">
+<h3>Sahada ekipleri yavaşlatan dört engel</h3>
+<p>Saha çalışanlarıyla yapılan nitel araştırmalar ve AFAD deneyim raporları aynı tabloyu çiziyor:</p>
+<ul class="chal">
+<li><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 30l10-10 6 6 12-14"/><path d="M27 8l8 8M35 8l-8 8"/></svg><div><h4>Ulaşım ve iletişim çöktü</h4><p>Kapanan yollar ve hasarlı baz istasyonları ekiplerin enkaza ulaşmasını ve kriz masasıyla veri paylaşmasını saatlerce geciktirdi.</p></div></li>
+<li><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2"><circle cx="14" cy="12" r="5"/><path d="M5 34c0-7 4-12 9-12s9 5 9 12"/><path d="M28 14h8M28 20h8M28 26h5"/></svg><div><h4>İnsan gücü yetmedi</h4><p>Binlerce binanın aynı anda çöktüğü şehirlerde her enkaza dinleme ve köpekle eş zamanlı ulaşmak imkânsızlaştı.</p></div></li>
+<li><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 22h6l4-10 6 20 5-14 3 4h8"/></svg><div><h4>Artçılar riski büyüttü</h4><p>Şiddetli artçı sarsıntılar yarı çökmüş binalara girmeyi hayati tehlikeye soktu.</p></div></li>
+<li><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2"><circle cx="20" cy="20" r="14"/><path d="M20 11v10l6 4"/></svg><div><h4>Yorgunluk detayı kaçırttı</h4><p>Saatlerce elle tarama yapan ekiplerde fiziksel ve zihinsel yorgunluk kritik izlerin gözden kaçmasına yol açtı.</p></div></li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band" id="literatur">
+<div class="wrap">
+<div class="cols">
+<div class="sticky rv">
+<div class="kick">Bölüm 2 · Literatür özeti</div>
+<h2>İHA, termal görüntüleme ve yapay zekâ</h2>
+<p>Baykar teknoloji raporlarına göre depremlerin hemen ardından Bayraktar TB2 ve Akıncı İHA'ları bölgede 2.400 saati aşkın görev uçuşu yaptı; kapalı yollar tespit edildi, yıkım haritaları çıkarıldı. IEEE Public Safety dergisindeki çalışmalar da İHA sürülerinin geniş alanları dakikalar içinde haritalayabildiğini gösteriyor.</p>
+<div class="big" data-count="2400" data-suf="+ saat" style="margin-top:12px">0</div>
+<p class="note" style="margin-top:6px">6 Şubat sonrası İHA görev uçuşu süresi</p>
+</div>
+<div>
+<div class="rv">
+<h3>Termal kamera duman, toz ve karanlıkta görür</h3>
+<p>Normal (RGB) kameralar duman, beton tozu ve gecede işlevini yitirir. Uzun dalga kızılötesi bantta çalışan termal kameralar ise vücut ısısını görür. Araştırmalar MLX90640 ve FLIR ONE Gen 3 gibi düşük maliyetli sensörlerin 1,5–50 metre irtifadan insan ısı imzasını yakalayabildiğini doğruluyor. Aşağıda aynı sahnenin bu iki çözünürlükte nasıl göründüğü canlandırılmıştır.</p>
+<div class="pix">
+<figure><canvas id="px1" data-c="32" data-r="24" aria-label="32 x 24 termal piksel simülasyonu"></canvas><figcaption><span>MLX90640</span><b>32 × 24 = 768 piksel</b></figcaption></figure>
+<figure><canvas id="px2" data-c="80" data-r="60" aria-label="80 x 60 termal piksel simülasyonu"></canvas><figcaption><span>FLIR ONE Gen 3</span><b>80 × 60 = 4.800 piksel</b></figcaption></figure>
+</div>
+<p class="note">Temsilî simülasyon: enkaz zemininde yatan bir insan ve sol üstte güneşte ısınmış bir taş. Çözünürlük 6,25 kat artınca silüet belirginleşiyor.</p>
+</div>
+
+<div class="rv" style="margin-top:48px">
+<h3>Literatürde öne çıkan modeller</h3>
+<p>Gerçek zamanlı çalışabilen YOLO ailesi arama kurtarma çalışmalarında en çok tercih edilen mimari. İHA termal video takibinde YOLOX ve kamera hareket telafisi birlikte %90,3 kesinlik ve %73,4 duyarlılık elde etmiş.</p>
+<div class="scroll">
+<table>
+<thead><tr><th>Model</th><th>Platform</th><th>Veri</th><th>Hız</th><th>Başarım</th></tr></thead>
+<tbody>
+<tr><td><b>YOLOX + BT Tracker</b></td><td>RTX 2080 Ti</td><td>İHA termal video, 640×512</td><td class="n">29,3 FPS</td><td><div class="mb"><i style="--w:90.3%"></i><b>%90,3 kesinlik</b></div></td></tr>
+<tr><td><b>YOLOv8-DRN</b></td><td>RTX 4090</td><td>1080p İHA hava görüntüsü</td><td class="n">27 FPS</td><td><div class="mb"><i style="--w:92.7%"></i><b>%92,7 mAP50</b></div></td></tr>
+<tr><td><b>YOLOv8-seg (TensorRT)</b></td><td>Jetson Orin Nano</td><td>640×640 RGB / termal</td><td class="n">45–60 FPS</td><td><div class="mb"><i style="--w:92.7%"></i><b>%92,7 mAP50</b></div></td></tr>
+<tr><td><b>TakuNet CNN</b></td><td>Jetson Orin Nano</td><td>Hava fotoğrafı sınıflandırma</td><td class="n">650+ FPS</td><td><div class="mb"><i style="--w:94.3%"></i><b>0,943 F1</b></div></td></tr>
+<tr><td><b>YOLOv4-Tiny füzyon</b></td><td>Jetson Nano</td><td>RGB + termal füzyon</td><td class="n">15 FPS</td><td><div class="mb"><i style="--w:95.92%"></i><b>%95,92 mAP@0.5</b></div></td></tr>
+</tbody>
+</table>
+</div>
+<p class="note">Başarım ölçütleri farklı olduğu için çubuklar doğrudan kıyas değil, her modelin kendi ölçütünü gösterir.</p>
+</div>
+
+<div class="rv" style="margin-top:48px">
+<h3>Literatürün zayıf noktaları</h3>
+<div class="story">
+<p>Bir İHA'nın termal kamerası enkazda insan silüetine benzeyen bir ısı odağı gördü. Ekipler canlı bir bebek bulma umuduyla 4–5 saat kazı yaptı. Ulaşılan şey, gün boyu güneş emerek ısınmış sentetik elyaf bir oyuncak ayıydı.</p>
+<span>PMC'de yayımlanan saha araştırmasından aktarılan 6 Şubat deneyimi</span>
+</div>
+<div class="risk" style="margin-top:0">
+<div><h4>Yanlış alarm</h4><p>Güneşle ısınan cansız nesneler literatürdeki en kritik zafiyet.</p></div>
+<div><h4>Operatör yorgunluğu</h4><p>Video akışını gözle izlemek dikkati bulanıklaştırıyor, canlı izleri kaçırtıyor.</p></div>
+<div><h4>Örtünme ve irtifa</h4><p>İrtifa arttıkça ya da hedef enkaz arkasında kaldıkça klasik modellerin doğruluğu sert düşüyor.</p></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band dark" id="ozgun">
+<div class="wrap">
+<div class="cols">
+<div class="rv">
+<div class="kick">Bölüm 3 · Özgün yön</div>
+<h2>Oyuncak ayıyı insandan ayırmak</h2>
+<p>Tek kareye bakan model, sıcak olan her şeyi canlı sanar. EnkazGöz video akışındaki kareleri birlikte izler: nefes alan, mikro hareketler yapan bir beden zaman içinde tutarlı bir canlı izi bırakır; güneşte ısınmış bir nesne ise durağan kalır ve elenir.</p>
+<p class="note">Sağdaki animasyon yöntemin mantığını gösteren temsilî bir canlandırmadır.</p>
+</div>
+<div class="rv">
+<div class="filt">
+<svg id="fsvg" viewBox="0 0 640 360" role="img" aria-label="Zamansal filtre animasyonu: canlı ısı izi korunuyor, cansız ısı kaynağı eleniyor">
+<defs>
+<radialGradient id="hg"><stop offset="0" stop-color="#ffffff"/><stop offset=".35" stop-color="#CFEAE0"/><stop offset=".7" stop-color="#5B91A3" stop-opacity=".6"/><stop offset="1" stop-color="#5B91A3" stop-opacity="0"/></radialGradient>
+<pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#ffffff0d"/></pattern>
+</defs>
+<rect width="640" height="360" fill="#131B2B"/>
+<g fill="#2F4A63" opacity=".9">
+<polygon points="0,250 90,205 170,240 250,190 330,230 420,200 510,245 640,210 640,360 0,360"/>
+<polygon points="60,180 150,150 175,200 80,215" fill="#24394f"/>
+<polygon points="300,120 410,105 430,165 320,180" fill="#24394f"/>
+<polygon points="470,150 590,140 600,190 480,200" fill="#24394f"/>
+<polygon points="200,90 260,70 275,110 215,125" fill="#1d2d42"/>
+</g>
+<rect width="640" height="360" fill="url(#grid)"/>
+<g id="pA"><circle id="pAc" cx="420" cy="250" r="46" fill="url(#hg)"/><ellipse cx="452" cy="232" rx="20" ry="16" fill="url(#hg)"/></g>
+<circle id="pB" cx="175" cy="275" r="40" fill="url(#hg)" opacity=".9"/>
+<g id="bA" fill="none" stroke="#CFEAE0" stroke-width="2"><rect x="362" y="196" width="122" height="104" rx="3"/></g>
+<text id="tA" x="362" y="186" fill="#CFEAE0" font-size="14" font-family="Inter,sans-serif" font-weight="600">Olası canlı</text>
+<g id="bB" fill="none" stroke="#5B91A3" stroke-width="2"><rect x="125" y="228" width="100" height="96" rx="3"/></g>
+<text id="tB" x="125" y="218" fill="#5B91A3" font-size="14" font-family="Inter,sans-serif" font-weight="600">Isı kaynağı</text>
+<line id="xB1" x1="125" y1="228" x2="225" y2="324" stroke="#5B91A3" stroke-width="2" opacity="0"/>
+<line id="xB2" x1="225" y1="228" x2="125" y2="324" stroke="#5B91A3" stroke-width="2" opacity="0"/>
+<text x="18" y="30" fill="#a9c4cc" font-size="13" font-family="Inter,sans-serif">Zamansal takip · <tspan id="fk" fill="#fff">kare 1 / 30</tspan></text>
+</svg>
+<div class="bars">
+<div>Canlı izi güveni <b id="cA">%55</b><div class="tr"><div class="fl" id="fA"></div></div></div>
+<div><span id="lB">Cansız ısı kaynağı</span> <b id="cB">%78</b><div class="tr"><div class="fl b" id="fB"></div></div></div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="inno rv">
+<div><h3>Çift kameralı hibrit algılama</h3><p>Çalışmalar ya yalnız insan tespitine ya da yalnız bina hasarına odaklanıyor. EnkazGöz eş zamanlı RGB ve termal akışı birleştirir; D'RespNeT yaklaşımıyla açık pencereleri, çökmüş kapı boşluklarını ve güvenli giriş koridorlarını da çokgen olarak işaretler.</p></div>
+<div><h3>Akıllı triyaj haritası</h3><p>Ham görüntü yerine ekiplerin doğrudan kullanabileceği bir öncelik listesi üretir: ısı imzası güvenirliği, binanın hasar düzeyi ve erişim noktasının açıklığı birlikte hesaplanır.</p></div>
+<div><h3>Zamansal tutarlılık filtresi</h3><p>Kareler arası takip ve hareket telafisi, durağan ve canlı dokuya uymayan sıcak nesneleri zaman içinde süzerek yanlış alarmları azaltır.</p></div>
+<div><h3>İnternetsiz kenar bilişim</h3><p>Model dronun üzerindeki NVIDIA Jetson Orin Nano kartında çalışır. Baz istasyonları çökse bile analiz sahanın ortasında, sunucuya ihtiyaç duymadan yapılır.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="triyaj">
+<div class="wrap">
+<div class="cols">
+<div class="rv">
+<div class="kick">Öncelik hesabı</div>
+<h2>Ekiplere "önce buraya" diyen formül</h2>
+<p>Üç bilgiyi tek skora indiriyoruz. En yüksek skorlu nokta listenin başına çıkar ve koordinatı ekip tabletine düşer.</p>
+</div>
+<figure class="media rv"><img src="https://d8j0ntlcm91z4.cloudfront.net/user_3GzlgUEaIvEV1hb5VLe2f9bZLy1/hf_20261203_062651_35a1b5bb-ac68-4048-bd94-f988a8b0a8e0.png" onerror="this.onerror=null;this.src='img/g5.png'" alt="Koordinasyon çadırında tablet: EnkazGöz hasar haritası ve öncelik listesi" loading="lazy"><figcaption>Koordinasyon çadırı için tablet ekranı (temsilî).</figcaption></figure>
+</div>
+<div class="formula rv">
+<div class="fx"><svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 4c4 5 7 9 7 14a7 7 0 01-14 0c0-5 3-9 7-14z"/></svg><h4>Isı imzası güvenirliği</h4><p>Zamansal takipten geçen canlı izinin güven yüzdesi</p></div>
+<div class="op">+</div>
+<div class="fx"><svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 30V12l8-6 8 6v18M21 30V18h8v12M3 30h28"/><path d="M10 16l4 5"/></svg><h4>Hasar seviyesi</h4><p>Hasarsız, hafif, ağır, yıkık: dört sınıf</p></div>
+<div class="op">+</div>
+<div class="fx"><svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="6" width="20" height="24"/><path d="M13 30V18h8v12"/></svg><h4>Erişim noktası açıklığı</h4><p>Pencere, kapı boşluğu ya da güvenli giriş koridoru</p></div>
+<div class="op">=</div>
+<div class="fx out"><svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 9h18M8 17h14M8 25h10"/><circle cx="4" cy="9" r="1.5" fill="currentColor"/><circle cx="4" cy="17" r="1.5" fill="currentColor"/><circle cx="4" cy="25" r="1.5" fill="currentColor"/></svg><h4>Öncelik skoru</h4><p>Sıralı arama listesi ve harita</p></div>
+</div>
+<div class="rank rv" id="rank">
+<div><span class="no">1</span><span>Blok C, 3. kat hizası</span><span class="tr"><span class="fl" style="display:block;width:0" data-w="91"></span></span><b>0,91</b></div>
+<div><span class="no">2</span><span>Blok A, kuzey cephe</span><span class="tr"><span class="fl" style="display:block;width:0" data-w="76"></span></span><b>0,76</b></div>
+<div><span class="no">3</span><span>Müstakil yapı, avlu tarafı</span><span class="tr"><span class="fl" style="display:block;width:0" data-w="58"></span></span><b>0,58</b></div>
+<div><span class="no">4</span><span>Blok D, giriş boşluğu</span><span class="tr"><span class="fl" style="display:block;width:0" data-w="34"></span></span><b>0,34</b></div>
+</div>
+<p class="note">Örnek liste, sistemin çıktısının nasıl görüneceğini anlatmak için uydurulmuş temsilî verilerdir.</p>
+</div>
+</section>
+
+<section class="band dark" id="mimari">
+<div class="wrap">
+<div class="rv">
+<div class="kick">Bölüm 4 · Teknik mimari</div>
+<h2>Kameradan ekip tabletine, internetsiz</h2>
+<p class="lead">Görüntü dronun üstünde işlenir; dışarı yalnızca sonuç çıkar. Bu yüzden iletişim hatları çöktüğünde de sistem çalışmaya devam eder.</p>
+</div>
+<div class="pipe rv">
+<div class="node"><div class="ic"><svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="9" width="28" height="18" rx="3"/><circle cx="13" cy="18" r="5"/><circle cx="25" cy="18" r="3"/></svg></div><div class="wire"></div><div><h4>RGB + termal kamera</h4><p>Eş zamanlı iki akış, her kareye GPS konumu</p></div></div>
+<div class="node"><div class="ic"><svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="8" width="18" height="18" rx="2"/><path d="M13 8V3M21 8V3M13 31v-5M21 31v-5M8 13H3M8 21H3M31 13h-5M31 21h-5"/></svg></div><div class="wire"></div><div><h4>Jetson Orin Nano</h4><p>TensorRT FP16/INT8 ile derlenmiş modeller</p></div></div>
+<div class="node"><div class="ic"><svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="26" height="26" rx="2"/><path d="M4 22l8-8 6 6 4-4 8 8"/></svg></div><div class="wire"></div><div><h4>İki model birlikte</h4><p>YOLOv8-seg hasar ve erişim · YOLOX termal takip</p></div></div>
+<div class="node"><div class="ic"><svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8h26l-10 11v9l-6 3V19z"/></svg></div><div class="wire"></div><div><h4>Zamansal filtre</h4><p>Durağan ısı kaynakları elenir</p></div></div>
+<div class="node"><div class="ic"><svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="3" width="20" height="28" rx="3"/><path d="M12 10h10M12 16h10M12 22h6"/></svg></div><div><h4>Öncelik listesi</h4><p>Harita ve sıralı koordinatlar ekip tabletinde</p></div></div>
+</div>
+<div class="offline rv"><i></i>Merkez sunucu ve internet bağlantısı gerekmez</div>
+
+<div class="cols even" style="margin-top:clamp(48px,7vw,90px);align-items:center">
+<div class="rv">
+<h3>Optimizasyonla 2,5 kat hızlanma</h3>
+<p>PyTorch modelleri ONNX üzerinden NVIDIA TensorRT ile derlenince Jetson benchmark raporlarına göre karar gecikmesi 98,82 ms'den 39,63 ms'ye iniyor. Bu, saniyede 45–60 kare işlemek demek: dron uçarken hiçbir kare beklemede kalmıyor.</p>
+</div>
+<div class="lat rv" id="lat">
+<div class="hbar"><div class="t"><span>Optimizasyon öncesi (PyTorch)</span><b>98,82 ms</b></div><div class="tr"><div class="fl" data-w="100"></div></div></div>
+<div class="hbar hi"><div class="t"><span>TensorRT FP16 sonrası</span><b>39,63 ms</b></div><div class="tr"><div class="fl" data-w="40.1"></div></div></div>
+<p class="note">Kısa çubuk daha iyi. Gecikme yaklaşık %60 azalıyor.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band" id="yontem">
+<div class="wrap">
+<div class="cols">
+<div class="rv">
+<div class="kick">Yöntem · Veri setleri</div>
+<h2>Modeli eğitecek açık veri</h2>
+</div>
+<p class="lead rv">Eğitim ve doğrulamada literatürde kendini kanıtlamış açık kaynaklı veri kümeleri kullanılacak. Biri doğrudan 2023 Türkiye depreminin hava görüntülerinden üretilmiş.</p>
+</div>
+<div class="ds rv" style="margin-top:30px">
+<div><div class="big" data-count="6288">0</div><h4>D'RespNeT</h4><p>Cranfield Üniversitesi; 2023 Türkiye depremi görüntüleri, 28 acil durum sınıfında çokgen etiket.</p></div>
+<div><div class="big" data-count="4" data-suf=" sınıf">0</div><h4>xBD</h4><p>Afet öncesi ve sonrası eşleştirilmiş bina görüntüleri: hasarsız, hafif, ağır, yıkılmış.</p></div>
+<div><div class="big">Termal</div><h4>DTV ve AOS</h4><p>Farklı arazi ve bitki örtüsünde dronla çekilmiş termal arama kurtarma videoları.</p></div>
+<div><div class="big" data-count="10" data-suf=" seviye">0</div><h4>NOMAD</h4><p>Farklı irtifa ve örtünme düzeylerinde insan tespiti için 10 görünürlük kategorili güncel test seti.</p></div>
+</div>
+
+<div class="rv" style="margin-top:clamp(48px,7vw,90px)">
+<h3>Başarıyı nasıl ölçeceğiz?</h3>
+<div class="met">
+<div><h4>Kesinlik</h4><p>Bulunan canlıların ne kadarı gerçekten canlı?</p><code>TP / (TP + FP)</code></div>
+<div><h4>Duyarlılık</h4><p>Sahadaki canlıların yüzde kaçı yakalandı?</p><code>TP / (TP + FN)</code></div>
+<div><h4>mAP@0.5 ve mAP@0.5:0.95</h4><p>Kutuların ve segmentasyon maskelerinin doğruluğu</p><code>Ortalama kesinlik</code></div>
+<div><h4>FPS ve gecikme</h4><p>Sistemin gerçek zamanlı çalışıp çalışmadığı</p><code>kare/sn · ms</code></div>
+</div>
+</div>
+
+<div class="cols" style="margin-top:clamp(48px,7vw,90px);align-items:center">
+<div class="rv">
+<h3>Saha testi: üç irtifa, değişen koşullar</h3>
+<p>Dron 25, 50 ve 70 metrede; kış ve yaz sıcaklıklarında, dumanlı ve gölgeli alanlarda basamaklı (stair-stepping) rotalarla uçurulacak. Her irtifada aynı hedef için kesinlik ve duyarlılık karşılaştırılacak.</p>
+<div class="chips"><span>Kış / yaz</span><span>Duman</span><span>Gölge</span><span>Basamaklı rota</span></div>
+</div>
+<div class="alt rv">
+<svg viewBox="0 0 640 330" role="img" aria-label="25, 50 ve 70 metre irtifada uçan dronlar ve görüş alanları">
+<defs><linearGradient id="cone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5B91A3" stop-opacity=".35"/><stop offset="1" stop-color="#5B91A3" stop-opacity=".05"/></linearGradient>
+<g id="dr"><rect x="-16" y="-4" width="32" height="8" rx="3" fill="#2F4A63"/><path d="M-26 -8h16M10 -8h16" stroke="#2F4A63" stroke-width="3" stroke-linecap="round"/><circle r="3" cy="7" fill="#CFEAE0"/></g></defs>
+<g fill="url(#cone)"><polygon points="110,236 70,292 150,292"/><polygon points="320,168 240,292 400,292"/><polygon points="530,96 410,292 650,292"/></g>
+<path d="M0 292 H640" stroke="var(--soft)" stroke-width="1.5"/>
+<g fill="var(--line)"><rect x="30" y="268" width="38" height="24"/><rect x="190" y="260" width="30" height="32"/><rect x="430" y="264" width="44" height="28"/><polygon points="300,292 330,270 360,292"/><polygon points="560,292 590,276 615,292"/></g>
+<use href="#dr" x="110" y="232"/><use href="#dr" x="320" y="164"/><use href="#dr" x="530" y="92"/>
+<path d="M40 60 h60 v24 h60 v24 h60 v24 h60" fill="none" stroke="var(--sea)" stroke-width="2" stroke-dasharray="5 5"/>
+<text x="40" y="48" fill="var(--soft)" font-size="13" font-family="Inter,sans-serif">Basamaklı rota</text>
+<g font-family="Barlow Condensed,sans-serif" font-weight="700" font-size="24" fill="var(--ink)"><text x="146" y="238">25 m</text><text x="356" y="170">50 m</text><text x="566" y="98">70 m</text></g>
+<g font-family="Inter,sans-serif" font-size="12.5" fill="var(--soft)"><text x="146" y="256">ayrıntı yüksek</text><text x="356" y="188">denge</text><text x="566" y="116">geniş alan</text></g>
+</svg>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band tint" id="riskler">
+<div class="wrap">
+<div class="cols">
+<div class="sticky rv">
+<div class="kick">Bölüm 5 · Riskler, sınırlılıklar ve etik</div>
+<h2>Termal kamera her zaman haklı değil</h2>
+<p>Güneş altında kalan taşlar, çatı kaplamaları ve elyaf yalıtım malzemeleri insan ısı imzası yanılsaması yaratır. EnkazGöz yalnız anlık sıcaklığa değil, nesnenin zaman içindeki hareketine ve biçimine bakar. İleride solunum ve kalp atışını algılayan UWB radar eklenmesi planlanıyor.</p>
+</div>
+<div>
+<div class="rv">
+<h3>Mevsim farkı</h3>
+<p>MDPI Drones çalışmalarına göre yüzeydeki termal karşıtlık kışın ortalama 2,1 °C, yazın 5,1 °C. Raporda yazın zemin sıcaklığı vücut sıcaklığına yaklaştığı için ayırt etmenin zorlaştığı, soğuk havada ise ısı tespitinin kolaylaştığı belirtiliyor.</p>
+<div id="season">
+<div class="hbar"><div class="t"><span>Kış · yüzey termal karşıtlığı</span><b>2,1 °C</b></div><div class="tr"><div class="fl" data-w="41.2"></div></div></div>
+<div class="hbar hi"><div class="t"><span>Yaz · yüzey termal karşıtlığı</span><b>5,1 °C</b></div><div class="tr"><div class="fl" data-w="100"></div></div></div>
+</div>
+</div>
+<div class="risk rv">
+<div><h4>Aşırı gölge</h4><p>Yoğun bina gölgesinde (I &lt; 0,6) termal karşıtlık düşer; RGB kameranın desteği zorunlu olur.</p></div>
+<div><h4>Beton tozu</h4><p>Toz lenste matlaşma yapar; IP67 korumalı kamera muhafazası kullanılmalı.</p></div>
+<div><h4>Sinyal karıştırıcı</h4><p>Haberleşme koparsa kenar bilişim sayesinde dron görevini otonom tamamlayıp geri döner.</p></div>
+</div>
+<div class="rv" style="margin-top:40px;padding:24px;border-radius:10px;background:var(--panel);border:1px solid var(--line)">
+<h3>Etik protokol</h3>
+<p style="margin:0">Afet bölgesinde çekilen görüntüler özel mülkleri ve afetzedeleri rızasız gösterebilir. Bu yüzden tüm görüntülerdeki yüzler ve kişisel veriler dron üzerindeki işlemcide otomatik bulanıklaştırılacak; konum ve tespit verileri yalnızca AFAD gibi yetkili kriz masalarıyla güvenli bağlantı üzerinden paylaşılacak.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band" id="plan">
+<div class="wrap">
+<div class="cols rev" style="align-items:center">
+<figure class="media rv"><img src="https://d8j0ntlcm91z4.cloudfront.net/user_3GzlgUEaIvEV1hb5VLe2f9bZLy1/hf_20261203_062649_11bf358d-bbde-4b8c-b03a-12e89fca2604.png" onerror="this.onerror=null;this.src='img/g4.png'" alt="Okul laboratuvarında öğrenciler termal kameralı dron prototipi üzerinde çalışıyor" loading="lazy"><figcaption>Prototip okul laboratuvarında kurulacak.</figcaption></figure>
+<div class="rv">
+<div class="kick">Prototip</div>
+<h2>Sistemin parçaları</h2>
+<ul class="parts">
+<li><b>Kenar bilgisayarı</b><span>NVIDIA Jetson Orin Nano (8 GB)</span></li>
+<li><b>Termal kamera</b><span>MLX90640 ya da FLIR ONE Gen 3</span></li>
+<li><b>Normal kamera</b><span>RGB kamera modülü, termal ile senkron</span></li>
+<li><b>Koruma</b><span>IP67 korumalı kamera muhafazası</span></li>
+<li><b>Yazılım</b><span>PyTorch → ONNX → TensorRT, YOLOv8-seg ve YOLOX</span></li>
+<li><b>Ekip ekranı</b><span>Çevrimdışı çalışan tablet arayüzü</span></li>
+</ul>
+<p class="note">Uçuşlar öğretmen gözetiminde ve SHGM kurallarına uygun yapılacaktır; ilk denemeler okul bahçesinde enkaz maketi üzerinde yapılabilir.</p>
+</div>
+</div>
+
+<div class="rv" style="margin-top:clamp(48px,7vw,90px)">
+<h3>Beş aylık iş-zaman çizelgesi</h3>
+<div class="scroll">
+<div class="gantt" role="table" aria-label="İş-zaman çizelgesi">
+<div class="h" style="text-align:left">İş paketi</div><div class="h">1. ay</div><div class="h">2. ay</div><div class="h">3. ay</div><div class="h">4. ay</div><div class="h">5. ay</div>
+<div>Literatür taraması</div><div class="c on"></div><div class="c"></div><div class="c"></div><div class="c"></div><div class="c"></div>
+<div>Veri setleri ve etiketleme</div><div class="c on"></div><div class="c on"></div><div class="c"></div><div class="c"></div><div class="c"></div>
+<div>Model eğitimi</div><div class="c"></div><div class="c on s"></div><div class="c on s"></div><div class="c"></div><div class="c"></div>
+<div>Jetson optimizasyonu</div><div class="c"></div><div class="c"></div><div class="c on s"></div><div class="c on s"></div><div class="c"></div>
+<div>Saha testleri (25/50/70 m)</div><div class="c"></div><div class="c"></div><div class="c"></div><div class="c on"></div><div class="c"></div>
+<div>Analiz ve rapor</div><div class="c"></div><div class="c"></div><div class="c"></div><div class="c on"></div><div class="c on"></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band dark" id="sonuc">
+<div class="wrap cols">
+<div class="rv">
+<div class="kick">Bölüm 6 · Sonuç</div>
+<p class="concl">Amacımız kurtarmacının yerini almak değil; onun en değerli kaynağı olan zamanı, en umutlu enkaza yönlendirmek.</p>
+</div>
+<div class="rv">
+<p>EnkazGöz; 6 Şubat'ın saha deneyimlerini ve akademik literatürün geldiği noktayı birleştiren, lise düzeyinde uygulanabilir ama bilimsel derinliği yüksek bir TÜBİTAK 2204-A projesidir. Termal ve optik sensör füzyonu, YOLOv8 ve YOLOX tabanlı derin öğrenme, D'RespNeT erişim noktası segmentasyonu ve Jetson Orin Nano kenar bilişimini bir araya getirir.</p>
+<p>Termal yanılsamalar ve çevresel kısıtlar doğru mühendislikle kontrol altına alındığında, sistemin arama kurtarma ekiplerine zaman ve insan gücü kazandırarak afet yönetiminde hayat kurtarıcı bir katkı sunma potansiyeli vardır.</p>
+</div>
+</div>
+</section>
+
+<section class="band" id="kaynak">
+<div class="wrap">
+<div class="kick">Kaynakça</div>
+<h2>Raporda başvurulan kaynaklar</h2>
+<ol class="refs">
+<li>T.C. Cumhurbaşkanlığı Strateji ve Bütçe Başkanlığı, 2023 Kahramanmaraş ve Hatay Depremleri resmî hasar ve değerlendirme raporu.</li>
+<li>Adrese Dayalı Nüfus Kayıt Sistemi (ADNKS) verileri.</li>
+<li>AFAD deneyim raporları; PMC'de yayımlanan saha çalışanları nitel araştırması.</li>
+<li>Baykar teknoloji raporları: Bayraktar TB2 ve Akıncı deprem bölgesi görev uçuşları.</li>
+<li>IEEE Public Safety dergisi: İHA sürüleriyle afet alanı haritalama çalışmaları.</li>
+<li>arXiv ve MDPI Remote Sensing: düşük maliyetli termal sensörlerle insan ısı imzası tespiti; RGB–termal füzyon.</li>
+<li>ResearchGate: İHA termal video takibi, YOLOX ve hareket telafisi.</li>
+<li>Cranfield Üniversitesi: D'RespNeT veri seti ve YOLOv8-DRN.</li>
+<li>xBD bina hasar veri seti; DTV ve AOS termal dron veri setleri; NOMAD benchmark.</li>
+<li>Turing Pi ve NVIDIA Jetson benchmark raporları: TensorRT optimizasyonu.</li>
+<li>MDPI Drones: mevsime göre yüzey termal karşıtlığı.</li>
+<li>Gulf News / AFP (2023), Prof. Ilan Kelman: ilk 72 saatin önemi. <a href="https://gulfnews.com/world/mena/why-first-72-hours-are-crucial-for-turkey-syria-quake-rescues-1.1675864021699">gulfnews.com</a></li>
+</ol>
+<p class="note">Kaynak listesi NotebookLM Deep Research raporundan derlenmiştir. Başvurudan önce her kaynağın aslı açılıp künyesi (yazar, yıl, bağlantı) eklenmelidir.</p>
+</div>
+</section>
+
+<footer class="band" style="padding-block:28px">
+<div class="wrap">
+<div><b style="color:#fff">EnkazGöz</b> · TÜBİTAK 2204-A proje önerisi · Proje ekibi: ________ · Danışman öğretmen: ________</div>
+<div>Görseller GPT Image 2.6 Sunburst (Higgsfield) ile üretilmiştir ve temsilîdir. İnfografik ve animasyonlar bu sayfa için çizilmiştir.</div>
+</div>
+</footer>
+
+<script>
+{
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* broken images fall back to the gradient panel */
+for(const im of document.querySelectorAll('img')){const bad=()=>{if(im.getAttribute('src').startsWith('img/'))im.classList.add('x')};im.addEventListener('error',bad);if(im.complete&&im.naturalWidth===0)bad()}
+const heroImg=document.querySelector('.hero>img');
+/* number formatting */
+const fmt=(v,d)=>v.toLocaleString('tr-TR',{minimumFractionDigits:d,maximumFractionDigits:d});
+function runCount(el){const to=parseFloat(el.dataset.count),d=+(el.dataset.dec||0),pre=el.dataset.pre||'',suf=el.dataset.suf||'';
+if(RM){el.textContent=pre+fmt(to,d)+suf;return}
+const t0=performance.now(),dur=1600;const step=now=>{const p=Math.min(1,(now-t0)/dur),e=1-Math.pow(1-p,3);el.textContent=pre+fmt(to*e,d)+suf;if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
+/* population dots */
+const dots=document.getElementById('dots');dots.innerHTML=Array.from({length:100},()=>'<i></i>').join('');
+function fillDots(){const ds=[...dots.children];ds.forEach((d,i)=>{if(i<16)setTimeout(()=>d.classList.add('f'),RM?0:i*70)})}
+function fillBars(root){root.querySelectorAll('[data-w]').forEach((f,i)=>setTimeout(()=>{f.style.width=f.dataset.w+'%'},RM?0:i*180))}
+/* 72h timeline marker */
+const mk=document.getElementById('mk'),mkt=document.getElementById('mkt');
+function runTimeline(){const t0=performance.now(),dur=6000;const step=now=>{const p=RM?0.75:((now-t0)%(dur+1500))/dur,q=Math.min(1,p);mk.style.left=(q*100)+'%';mkt.textContent=Math.round(q*96)+'. saat';if(!RM)requestAnimationFrame(step)};requestAnimationFrame(step)}
+/* reveal + triggers */
+const once=new WeakSet();
+const io=new IntersectionObserver(es=>{for(const e of es){if(!e.isIntersecting)continue;const el=e.target;el.classList.add('in');if(once.has(el))continue;once.add(el);
+el.querySelectorAll('[data-count]').forEach(runCount);if(el.matches('[data-count]'))runCount(el);
+if(el.querySelector('#dots'))fillDots();
+['#dmg','#lat','#season','#rank'].forEach(s=>{const r=el.matches(s)?el:el.querySelector(s);if(r)fillBars(r)});
+if(el.querySelector('#tl'))runTimeline();}},{threshold:.25});
+document.querySelectorAll('.rv,.heronums,#rank').forEach(el=>io.observe(el));
+/* nav highlight */
+const links=[...document.querySelectorAll('#links a')];
+const secIO=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}},{rootMargin:'-45% 0px -50% 0px'});
+links.forEach(a=>{const s=document.querySelector(a.getAttribute('href'));if(s)secIO.observe(s)});
+/* hero HUD counters */
+const altEl=document.getElementById('alt'),frm=document.getElementById('frm');let fr=1;
+if(!RM)setInterval(()=>{fr=(fr+7)%10000;frm.textContent=String(fr).padStart(4,'0');altEl.textContent=(35+Math.round(Math.sin(fr/90)*2))},120);
+/* thermal pixel canvases */
+const ramp=[[19,27,43],[47,74,99],[91,145,163],[207,234,224],[255,255,255]];
+function col(v){v=Math.max(0,Math.min(1,v))*(ramp.length-1);const i=Math.min(ramp.length-2,Math.floor(v)),f=v-i,a=ramp[i],b=ramp[i+1];return`rgb(${a.map((x,k)=>Math.round(x+(b[k]-x)*f)).join(',')})`}
+function heat(x,y,t){const g=(cx,cy,s,a)=>a*Math.exp(-((x-cx)**2+(y-cy)**2)/(2*s*s));let v=.16+.05*Math.sin(x*23+y*17)+.04*Math.sin(x*51-y*37);
+const br=1+.04*Math.sin(t*1.6);
+for(let k=0;k<6;k++){const u=k/5;v+=g(.36+u*.24,.66-u*.22,.055*br,.62)}
+v+=g(.66,.38,.05,.75);v+=g(.2,.24,.07,.34);v+=g(.82,.78,.09,.12);return v}
+const cvs=[document.getElementById('px1'),document.getElementById('px2')];
+function drawPix(c,t){const W=c.clientWidth,H=c.clientHeight;if(!W)return;const dpr=devicePixelRatio||1;if(c.width!==Math.round(W*dpr)){c.width=Math.round(W*dpr);c.height=Math.round(H*dpr)}
+const ctx=c.getContext('2d'),C=+c.dataset.c,R=+c.dataset.r,cw=c.width/C,ch=c.height/R;
+for(let j=0;j<R;j++)for(let i=0;i<C;i++){ctx.fillStyle=col(heat((i+.5)/C,(j+.5)/R,t));ctx.fillRect(Math.floor(i*cw),Math.floor(j*ch),Math.ceil(cw),Math.ceil(ch))}}
+let pixVisible=false;const pixIO=new IntersectionObserver(es=>{pixVisible=es.some(e=>e.isIntersecting)});cvs.forEach(c=>pixIO.observe(c));
+const pixRO=new ResizeObserver(()=>cvs.forEach(c=>drawPix(c,0)));cvs.forEach(c=>pixRO.observe(c));
+let lastPix=0;
+/* temporal filter animation */
+const $=id=>document.getElementById(id);
+const pA=$('pA'),pAc=$('pAc'),pB=$('pB'),bB=$('bB'),tB=$('tB'),tA=$('tA'),xB1=$('xB1'),xB2=$('xB2'),fk=$('fk'),cA=$('cA'),cB=$('cB'),fA=$('fA'),fB=$('fB'),lB=$('lB');
+const P=9000;
+function filt(now){const p=RM?0.95:(now%P)/P;const f=Math.min(30,1+Math.floor(p*30));
+const br=1+.07*Math.sin(now/380);const jx=Math.sin(now/530)*2.2,jy=Math.cos(now/610)*1.6;
+pA.setAttribute('transform',`translate(${jx} ${jy}) translate(420 250) scale(${br}) translate(-420 -250)`);
+const a=.55+.36*Math.min(1,p*1.6);const b=p<.25?.78:Math.max(.12,.78-(p-.25)*1.4);const out=p>.62;
+cA.textContent='%'+Math.round(a*100);fA.style.width=(a*100)+'%';cB.textContent='%'+Math.round(b*100);fB.style.width=(b*100)+'%';
+tA.textContent='Olası canlı · %'+Math.round(a*100);
+tB.textContent=out?'Cansız · elendi':'Isı kaynağı · %'+Math.round(b*100);lB.textContent=out?'Elendi: durağan nesne':'Cansız ısı kaynağı';
+bB.setAttribute('stroke-dasharray',out?'6 6':'0');pB.setAttribute('opacity',out?.35:.9);xB1.setAttribute('opacity',out?.9:0);xB2.setAttribute('opacity',out?.9:0);
+fk.textContent='kare '+f+' / 30'}
+function loop(now){filt(now);if(pixVisible&&now-lastPix>90){cvs.forEach(c=>drawPix(c,now/1000));lastPix=now}if(!RM)requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>
